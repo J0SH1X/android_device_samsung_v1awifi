@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Hardware home key + capacitive back/menu touchbuttons -->
+    <bool name="config_showNavigationBar">false</bool>
+
+    <!-- Wi-Fi only tablet: no voice calls, no SMS -->
+    <bool name="config_voice_capable">false</bool>
+    <bool name="config_sms_capable">false</bool>
+</resources>

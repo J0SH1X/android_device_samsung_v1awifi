@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Home (1) + Back (2) + Menu (4) + Volume rocker (64) -->
+    <integer name="config_deviceHardwareKeys">71</integer>
+    <!-- Home (1) + Volume rocker (64) wake the device -->
+    <integer name="config_deviceHardwareWakeKeys">65</integer>
+    <!-- No touchbutton backlight control -->
+    <integer name="config_deviceSupportsButtonBrightnessControl">0</integer>
+
+    <!-- No notification or battery LED -->
+    <integer name="config_deviceLightCapabilities">0</integer>
+</resources>
