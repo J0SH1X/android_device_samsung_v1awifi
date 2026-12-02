@@ -8,8 +8,8 @@
     <integer name="config_deviceHardwareKeys">71</integer>
     <!-- Home (1) + Volume rocker (64) wake the device -->
     <integer name="config_deviceHardwareWakeKeys">65</integer>
-    <!-- No touchbutton backlight control -->
-    <integer name="config_deviceSupportsButtonBrightnessControl">0</integer>
+    <!-- Touchbutton backlight (regulator LED) is on/off only -->
+    <integer name="config_deviceSupportsButtonBrightnessControl">1</integer>
 
     <!-- No notification or battery LED -->
     <integer name="config_deviceLightCapabilities">0</integer>
