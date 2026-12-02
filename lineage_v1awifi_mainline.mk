@@ -5,7 +5,7 @@
 
 # Wi-Fi only tablet (Exynos5420, 3 GiB RAM, 32-bit userspace): no telephony
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
-$(call inherit-product, vendor/lineage/config/common_mini_tablet_wifionly.mk)
+$(call inherit-product, vendor/lineage/config/common_full_tablet_wifionly.mk)
 
 # Inherit from device
 $(call inherit-product, device/samsung/v1awifi_mainline/device.mk)

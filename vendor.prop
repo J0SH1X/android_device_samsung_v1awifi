@@ -1,0 +1,14 @@
+# Codec2: MFC v7 codec list (AVC/VP8 up to 1080p)
+ro.media.xml_variant.codecs=_v1awifi
+ro.vendor.v4l2_codec2.decoder.supported.h264=true
+ro.vendor.v4l2_codec2.decoder.supported.vp8=true
+ro.vendor.v4l2_codec2.encoder.supported.h264=true
+ro.vendor.v4l2_codec2.encoder.supported.vp8=true
+ro.vendor.v4l2_codec2.decode_concurrent_instances=4
+ro.vendor.v4l2_codec2.encode_concurrent_instances=4
+debug.stagefright.c2-poolmask=0xf50000
+
+# Sensors: real IIO/input sensors only (the mainline HAL adds mock ones by default)
+vendor.sensors.backends=iio,input
+vendor.sensors.iio.bmi055_accel.mount_matrix=0,1,0;1,0,0;0,0,-1
+vendor.sensors.iio.bmi055_gyro.mount_matrix=0,1,0;1,0,0;0,0,-1

@@ -9,6 +9,10 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Bring-up
 TARGET_SUPPORTS_SUSPEND := false
 
+# Media: hardware codecs (s5p-mfc v7) through the V4L2 Codec2 HAL
+TARGET_MEDIA_C2_HAL := v4l2_codec2
+TARGET_V4L2_CODEC2_USE_EXAMPLE_CONFIGURATION := false
+
 # Audio HAL: mainline AIDL (ALSA UCM); profiles installed below
 TARGET_AUDIO_HAL := mainline
 TARGET_AUDIO_MAINLINE_UCM_PROFILES := none
@@ -38,7 +42,10 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(DEVICE_PATH)/overlays/overlay
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl
+    $(DEVICE_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl \
+    $(DEVICE_PATH)/keylayout/Atmel_maXTouch_Touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Atmel_maXTouch_Touchscreen.kl \
+    $(DEVICE_PATH)/spen/spen_actions.sh:$(TARGET_COPY_OUT_VENDOR)/bin/spen_actions.sh \
+    $(DEVICE_PATH)/modprobe/modules.options:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.options
 
 # MFC v7 firmware (linux-firmware). Without it s5p-mfc probe sits in the
 # 60 s sysfs firmware fallback and blocks init (modules.load.normal).
@@ -62,9 +69,18 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/audio/ucm2/conf.d/V1A-WM5102/V1A-WM5102.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/conf.d/V1A-WM5102/V1A-WM5102.conf \
     $(DEVICE_PATH)/audio/ucm2/Samsung/v1a-wm5102/HiFi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/Samsung/v1a-wm5102/HiFi.conf
 
-# Sensors: real IIO/input sensors only (the mainline HAL adds mock ones by default)
-PRODUCT_VENDOR_PROPERTIES += \
-    vendor.sensors.backends=iio,input
+# Codec2: MFC v7 codec list (AVC/VP8 up to 1080p)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/media/media_codecs_v1awifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_v1awifi.xml
+
+# IR blaster: iCE40 FPGA (kernel v1a-ir-fpga, /dev/lirc0) + Lineage IR HAL.
+# v1a-ir-fpga.bin is the stock configuration bitstream (downstream
+# drivers/ice4_fpga/ice4_fpga_v1a.h, spiword[]).
+PRODUCT_PACKAGES += \
+    android.hardware.ir-service.lineage
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/firmware/v1a-ir-fpga.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/v1a-ir-fpga.bin \
+    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
 
 # Permissions: tablet feature set (app widgets, touchscreen, ...)
 PRODUCT_COPY_FILES += \

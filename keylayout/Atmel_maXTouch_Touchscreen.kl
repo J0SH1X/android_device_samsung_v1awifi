@@ -1,0 +1,4 @@
+# SM-P900 capacitive touchkeys reported by the maXTouch controller
+# left key = Recents (stock behaviour), right key = Back
+key 139   APP_SWITCH
+key 158   BACK
