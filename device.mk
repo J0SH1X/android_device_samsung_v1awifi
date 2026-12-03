@@ -97,3 +97,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
     kernel/mainline/configs
+
+# Filesystem: fsck /metadata (HIDDEN) in first stage; without it the
+# partition is never checked and unclean resets leave it corrupted
+PRODUCT_PACKAGES += \
+    e2fsck_ramdisk
+
+# Recovery: mke2fs reads /system/etc/mke2fs.conf; without it it falls back to
+# built-in defaults with orphan_file (see fstab notes)
+PRODUCT_COPY_FILES += \
+    system/extras/ext4_utils/mke2fs.conf:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/mke2fs.conf

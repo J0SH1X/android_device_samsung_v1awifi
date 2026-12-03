@@ -64,25 +64,22 @@ TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS := true
 # OTA
 TARGET_OTA_ASSERT_DEVICE := v1awifi,SM-P900,v1awifi_mainline
 
-# Partitions (SM-P900 GPT as named by Samsung's PIT)
-#   boot      = BOOT (8 MiB): lk2nd + boot image (mkbootimg.mk)
-#   recovery  = RECOVERY (19 MiB)
-#   super     = SYSTEM (2376 MiB), single block device
-#   metadata  = HIDDEN (20 MiB Samsung preload, unused by custom ROMs)
-#   userdata  = USERDATA, cache = CACHE, misc = OTA (1 MiB)
-# Image size limits are build-time only while boot/recovery images are
-# started with `fastboot boot` (the physical partitions are too small).
+# Partitions: custom GPT (the PIT is RSA-signed and stays stock; sboot
+# only uses PARAM and BOOT, whose starts are unchanged)
+#   boot      = BOOT (64 MiB): lk2nd + boot image (mkbootimg.mk)
+#   recovery  = RECOVERY (64 MiB)
+#   misc      = MISC (4 MiB), metadata = METADATA (16 MiB)
+#   super     = SYSTEM (6 GiB), single block device
+#   userdata  = USERDATA (rest)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
-BOARD_CACHEIMAGE_PARTITION_SIZE := 209715200
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 
 BOARD_SUPER_PARTITION_METADATA_DEVICE := SYSTEM
 BOARD_SUPER_PARTITION_BLOCK_DEVICES := SYSTEM
-BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 2491416576
-BOARD_SUPER_PARTITION_SIZE := 2491416576
+BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 6442450944
+BOARD_SUPER_PARTITION_SIZE := 6442450944
 BOARD_SUPER_PARTITION_GROUPS := v1awifi_dynamic_partitions
-BOARD_V1AWIFI_DYNAMIC_PARTITIONS_SIZE := 2487222272
+BOARD_V1AWIFI_DYNAMIC_PARTITIONS_SIZE := 6438256640
 BOARD_V1AWIFI_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor product system_ext
 
 BOARD_USES_METADATA_PARTITION := true
