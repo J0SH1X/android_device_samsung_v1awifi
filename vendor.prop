@@ -12,3 +12,8 @@ debug.stagefright.c2-poolmask=0xf50000
 vendor.sensors.backends=iio,input
 vendor.sensors.iio.bmi055_accel.mount_matrix=0,1,0;1,0,0;0,0,-1
 vendor.sensors.iio.bmi055_gyro.mount_matrix=0,1,0;1,0,0;0,0,-1
+
+# SurfaceFlinger: render at the panel rate. The single 60 Hz mode otherwise
+# gets 30/20 Hz divisor render rates and, with no touch timer, SF parks at
+# 30 fps while the UI is being used.
+ro.surface_flinger.enable_frame_rate_override=false
