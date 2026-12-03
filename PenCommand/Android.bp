@@ -1,0 +1,25 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Pen Command: S Pen menu (memo, smart select, image clip, screen write,
+// pen window). KeyHandler is loaded into system_server through
+// config_deviceKeyHandlerLibs/Classes (lineage-sdk overlay).
+android_app {
+    name: "PenCommand",
+    srcs: ["src/**/*.java"],
+    resource_dirs: ["res"],
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+    privileged: true,
+    privapp_allowlist: "org.n1memeline.pencommand.xml",
+    // system_server loads KeyHandler from the APK with a PathClassLoader
+    dex_preopt: {
+        enabled: false,
+    },
+    optimize: {
+        enabled: false,
+    },
+}

@@ -13,4 +13,14 @@
 
     <!-- No notification or battery LED -->
     <integer name="config_deviceLightCapabilities">0</integer>
+
+    <!-- Device key handlers: LineageParts (default) + Pen Command (S Pen button/switch) -->
+    <string-array name="config_deviceKeyHandlerLibs" translatable="false">
+        <item>/system_ext/priv-app/LineageParts/LineageParts.apk</item>
+        <item>/system_ext/priv-app/PenCommand/PenCommand.apk</item>
+    </string-array>
+    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
+        <item>org.lineageos.lineageparts.gestures.KeyHandler</item>
+        <item>org.n1memeline.pencommand.KeyHandler</item>
+    </string-array>
 </resources>

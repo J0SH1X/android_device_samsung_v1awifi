@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pen Command</string>
+    <string name="action_memo">Action memo</string>
+    <string name="smart_select">Smart select</string>
+    <string name="image_clip">Image clip</string>
+    <string name="screen_write">Screen write</string>
+    <string name="pen_window">Pen window</string>
+    <string name="hint_rect">Drag a rectangle to select an area. Tap to cancel.</string>
+    <string name="hint_lasso">Draw a closed outline around the area. Tap to cancel.</string>
+    <string name="hint_window">Draw a window for the app. Tap to cancel.</string>
+    <string name="open_in_window">Open in window</string>
+    <string name="share">Share</string>
+    <string name="saved">Saved to Pictures/PenCommand</string>
+    <string name="save_failed">Saving failed</string>
+    <string name="copied">Copied</string>
+    <string name="shot_failed">Screenshot failed</string>
+</resources>

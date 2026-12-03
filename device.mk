@@ -44,7 +44,6 @@ DEVICE_PACKAGE_OVERLAYS += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl \
     $(DEVICE_PATH)/keylayout/Atmel_maXTouch_Touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Atmel_maXTouch_Touchscreen.kl \
-    $(DEVICE_PATH)/spen/spen_actions.sh:$(TARGET_COPY_OUT_VENDOR)/bin/spen_actions.sh \
     $(DEVICE_PATH)/modprobe/modules.options:$(TARGET_COPY_OUT_VENDOR)/lib/modules/modules.options
 
 # MFC v7 firmware (linux-firmware). Without it s5p-mfc probe sits in the
@@ -107,3 +106,10 @@ PRODUCT_PACKAGES += \
 # built-in defaults with orphan_file (see fstab notes)
 PRODUCT_COPY_FILES += \
     system/extras/ext4_utils/mke2fs.conf:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/mke2fs.conf
+
+# S Pen: Pen Command (menu, memo, smart select, image clip, screen write,
+# pen window). Its KeyHandler runs in system_server (lineage-sdk overlay).
+PRODUCT_PACKAGES += \
+    PenCommand
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml

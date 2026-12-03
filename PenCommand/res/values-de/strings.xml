@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_memo">Aktionsmemo</string>
+    <string name="smart_select">Smart Select</string>
+    <string name="image_clip">Bildclip</string>
+    <string name="screen_write">Screenshot-Notiz</string>
+    <string name="pen_window">S Pen-Fenster</string>
+    <string name="hint_rect">Rechteck aufziehen, um einen Bereich auszuwählen. Tippen bricht ab.</string>
+    <string name="hint_lasso">Geschlossene Kontur um den Bereich ziehen. Tippen bricht ab.</string>
+    <string name="hint_window">Ein Fenster für die App aufziehen. Tippen bricht ab.</string>
+    <string name="open_in_window">Im Fenster öffnen</string>
+    <string name="share">Teilen</string>
+    <string name="saved">Gespeichert in Bilder/PenCommand</string>
+    <string name="save_failed">Speichern fehlgeschlagen</string>
+    <string name="copied">Kopiert</string>
+    <string name="shot_failed">Screenshot fehlgeschlagen</string>
+</resources>

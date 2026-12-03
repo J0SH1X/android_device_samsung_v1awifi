@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.n1memeline.pencommand">
+    <!-- captureDisplay() -->
+    <uses-permission android:name="android.permission.READ_FRAME_BUFFER" />
+    <!-- TYPE_SCREENSHOT overlay windows -->
+    <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW" />
+    <!-- share sheet / pen window launched from the overlays -->
+    <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <application android:label="@string/app_name" android:persistent="true"
+        android:icon="@android:drawable/ic_menu_edit">
+        <!-- sent by KeyHandler (system_server) with setPackage(); system uid
+             may deliver to unexported receivers -->
+        <receiver android:name=".CommandReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="org.n1memeline.pencommand.COMMAND" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
