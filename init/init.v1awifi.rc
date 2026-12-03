@@ -37,8 +37,8 @@ on boot
     chown system system /sys/class/leds/button-backlight/brightness
     chmod 0664 /sys/class/leds/button-backlight/brightness
 
-# S Pen button: click = screenshot, long press = partial screenshot (crop in editor),
-# double click = note app (CREATE_NOTE)
+# S Pen: button click / pen pulled out = Pen Command menu, double click = action memo,
+# long press = screenshot (see spen/spen_actions.sh)
 service vendor.spen_actions /vendor/bin/spen_actions.sh
     class late_start
     user root
